@@ -73,6 +73,12 @@ Release signing uses these repository secrets: `APPLE_CERTIFICATE_BASE64`, `APPL
 git tag v1.x.0 && git push --tags
 ```
 
+Releasing a new version:
+
+1. Bump `CFBundleShortVersionString` in `build/firewall-analyzer.spec`, commit, and push.
+2. Tag and push (above). Wait for the Release workflow to publish the DMG.
+3. In [bardsec/homebrew-tap](https://github.com/bardsec/homebrew-tap), update `version` and `sha256` in `Casks/firewall-analyzer.rb`. Get the hash with `shasum -a 256 Firewall-Analyzer-macOS.dmg`.
+
 ## Project Structure
 
 ```
