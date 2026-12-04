@@ -1,6 +1,7 @@
 # PyInstaller spec file for Firewall Analyzer
 # Build with: pyinstaller build/firewall-analyzer.spec
 
+import os
 import sys
 
 block_cipher = None
@@ -52,7 +53,9 @@ if sys.platform == 'darwin':
     app = BUNDLE(
         coll,
         name='Firewall Analyzer.app',
-        icon='build/icon.icns' if sys.platform == 'darwin' else None,
+        # Relative paths in a spec resolve against the spec's own folder (build/),
+        # so anchor the icon to SPECPATH rather than the repo root.
+        icon=os.path.join(SPECPATH, 'icon.icns'),
         bundle_identifier='com.bardsec.firewall-analyzer',
         info_plist={
             'CFBundleName': 'Firewall Analyzer',
